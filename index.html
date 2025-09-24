@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Future, Guided | Career & College Advisor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-step,
+        .tab-content {
+            display: none;
+        }
+        
+        .form-step.active,
+        .tab-content.active {
+            display: block;
+        }
+        
+        .loader {
+            border-top-color: #4f46e5;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        #chat-widget {
+            transform: scale(0.9);
+            transform-origin: bottom right;
+            opacity: 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+            pointer-events: none;
+        }
+        
+        #chat-widget.open {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .material-input {
+            transition: all 0.2s ease;
+        }
+        
+        .material-input:focus {
+            box-shadow: 0 0 0 2px #4f46e5;
+            border-color: #4f46e5;
+        }
+        
+        .material-button {
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .material-button:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+         ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        
+         ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 text-gray-800 antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" data-page="home" class="text-2xl font-bold text-indigo-600">FutureGuide</a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#" data-page="home" class="nav-link text-gray-600 hover:text-indigo-600">Home</a>
+                <a href="#" data-page="advisor" class="nav-link text-gray-600 hover:text-indigo-600">Advisor</a>
+                <a href="#" data-page="about" class="nav-link text-gray-600 hover:text-indigo-600">About Us</a>
+                <a href="#" data-page="contact" class="nav-link text-gray-600 hover:text-indigo-600">Contact Us</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-2">
+                <a href="#" data-page="login" class="nav-link bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg">Login</a>
+                <a href="#" data-page="register" class="nav-link bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg material-button">Register</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-4 6h4" /></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-2">
+            <a href="#" data-page="home" class="nav-link block text-gray-600 hover:text-indigo-600">Home</a>
+            <a href="#" data-page="advisor" class="nav-link block text-gray-600 hover:text-indigo-600">Advisor</a>
+            <a href="#" data-page="about" class="nav-link block text-gray-600 hover:text-indigo-600">About Us</a>
+            <a href="#" data-page="contact" class="nav-link block text-gray-600 hover:text-indigo-600">Contact Us</a>
+            <a href="#" data-page="login" class="nav-link block text-gray-600 hover:text-indigo-600">Login</a>
+            <a href="#" data-page="register" class="nav-link block text-gray-600 hover:text-indigo-600">Register</a>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-8 md:py-12">
+
+        <!-- Home Page -->
+        <section id="home" class="page active text-center">
+            <div class="bg-white p-12 rounded-2xl shadow-lg">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Unlock Your Potential. Discover Your Path.</h1>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">FutureGuide is your personal AI-powered advisor, helping 12th pass students in India find the perfect career, college, and future.</p>
+                <button data-page="advisor" class="nav-link mt-8 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg text-lg material-button">Get Started Now &rarr;</button>
+            </div>
+            <div class="mt-12 grid md:grid-cols-3 gap-8 text-left">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-xl mb-2">Personalized Advice</h3>
+                    <p>Get career and course recommendations based on your unique skills, interests, and academic performance.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-xl mb-2">College Search Engine</h3>
+                    <p>Explore thousands of colleges across India. Filter by state, stream, and eligibility to find your best fit.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-bold text-xl mb-2">AI-Powered Chat</h3>
+                    <p>Have a question? Our AI Helper is available 24/7 to provide instant answers about your future.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login" class="page">
+            <div class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-lg">
+                <h2 class="text-3xl font-bold text-center mb-6">Welcome Back!</h2>
+                <form id="login-form">
+                    <div class="mb-4"><label for="login-email" class="block text-sm font-medium text-gray-700">Email</label><input type="email" id="login-email" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg material-input" placeholder="you@example.com"
+                            required></div>
+                    <div class="mb-6"><label for="login-password" class="block text-sm font-medium text-gray-700">Password</label><input type="password" id="login-password" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg material-input" placeholder="••••••••"
+                            required></div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg material-button">Login</button>
+                    <p class="text-sm text-center mt-4">Don't have an account? <a href="#" data-page="register" class="nav-link font-medium text-indigo-600 hover:underline">Register here</a>.</p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Register Page -->
+        <section id="register" class="page">
+            <div class="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-lg">
+                <h2 class="text-3xl font-bold text-center mb-6">Create Your Account</h2>
+                <form id="register-form">
+                    <div class="mb-4"><label for="register-name" class="block text-sm font-medium text-gray-700">Full Name</label><input type="text" id="register-name" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg material-input" placeholder="Priya Sharma"
+                            required></div>
+                    <div class="mb-4"><label for="register-email" class="block text-sm font-medium text-gray-700">Email Address</label><input type="email" id="register-email" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg material-input" placeholder="you@example.com"
+                            required></div>
+                    <div class="mb-4"><label for="register-password" class="block text-sm font-medium text-gray-700">Password</label><input type="password" id="register-password" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg material-input" placeholder="••••••••"
+                            required></div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg material-button">Create Account</button>
+                    <p class="text-sm text-center mt-4">Already have an account? <a href="#" data-page="login" class="nav-link font-medium text-indigo-600 hover:underline">Login here</a>.</p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page">
+            <div class="max-w-lg mx-auto bg-white p-8 rounded-2xl shadow-lg">
+                <h2 class="text-3xl font-bold text-center mb-6">Get In Touch</h2>
+                <p class="text-center text-gray-600 mb-6">Have questions or feedback? We'd love to hear from you.</p>
+                <form id="contact-form">
+                    <div class="mb-4"><label for="contact-name" class="block text-sm font-medium text-gray-700">Name</label><input type="text" id="contact-name" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg material-input" required></div>
+                    <div class="mb-4"><label for="contact-email" class="block text-sm font-medium text-gray-700">Email</label><input type="email" id="contact-email" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg material-input" required></div>
+                    <div class="mb-6"><label for="contact-message" class="block text-sm font-medium text-gray-700">Message</label><textarea id="contact-message" rows="5" class="mt-1 w-full px-4 py-2 border border-gray-300 rounded-lg material-input" required></textarea></div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg material-button">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- About Us Page -->
+        <section id="about" class="page">
+            <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-lg prose max-w-none">
+                <h2 class="text-3xl font-bold text-center mb-6">About FutureGuide</h2>
+                <p>In a world brimming with opportunities, making the right career choice after 12th grade can be overwhelming for students in India. FutureGuide was born from a simple mission: to simplify this complex decision-making process. We believe
+                    every student deserves access to personalized, data-driven guidance to find a career path that aligns with their passion and potential.</p>
+                <p>Our platform leverages the power of artificial intelligence to analyze your academic profile, interests, and aspirations. We don't just give you a list of options; we provide a comprehensive roadmap that includes suitable career paths,
+                    top colleges, and relevant scholarships. Our goal is to empower you with the knowledge and confidence to take the next big step in your educational journey.</p>
+            </div>
+        </section>
+
+        <!-- Advisor Page -->
+        <section id="advisor" class="page">
+            <div id="advisor-container" class="w-full max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+                <!-- Form Section will be injected here by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Chatbot -->
+    <div id="chat-opener" class="fixed bottom-5 right-5 cursor-pointer bg-indigo-600 text-white p-4 rounded-full shadow-lg hover:bg-indigo-700 transition-transform transform hover:scale-110">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.837 8.837 0 01-4.43-1.232l-2.146.963a.5.5 0 01-.622-.622l.963-2.146A8.96 8.96 0 012 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM4.415 14.585l1.752-.789A6.978 6.978 0 0010 15c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6c0 1.556.59 2.974 1.585 4.093l-.789 1.752a1 1 0 001.24 1.24z" clip-rule="evenodd" /></svg>
+    </div>
+    <div id="chat-widget" class="fixed bottom-20 right-5 w-full max-w-sm bg-white rounded-lg shadow-xl border">
+        <div class="p-4 bg-indigo-600 text-white flex justify-between items-center rounded-t-lg">
+            <h3 class="font-bold text-lg">AI Helper</h3>
+            <button id="chat-closer" class="text-white text-2xl font-bold">&times;</button>
+        </div>
+        <div id="chat-log" class="p-4 h-80 overflow-y-auto space-y-4"></div>
+        <div class="p-4 border-t flex">
+            <input type="text" id="chat-input" class="flex-grow border rounded-l-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Ask a question...">
+            <button id="chat-sender" class="bg-indigo-600 text-white px-4 rounded-r-md hover:bg-indigo-700">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // DEVELOPER NOTE: This is a standalone HTML file. It does not use Python.
+        // To run this in VS Code, install the "Live Server" extension,
+        // then right-click this file and choose "Open with Live Server".
+
+        // --- Advisor App HTML Templates ---
+        const advisorFormHTML = `
+            <div id="advisor-form">
+                <header class="text-center mb-8"><h1 class="text-3xl md:text-4xl font-bold text-gray-900">AI Career Advisor</h1><p class="mt-2 text-md text-gray-600">Fill out the details below to get your personalized roadmap.</p></header>
+                <div class="mb-6"><div class="w-full bg-gray-200 rounded-full h-2.5"><div id="progress-bar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-500" style="width: 20%"></div></div></div>
+                <div id="step-1" class="form-step active"><h2 class="text-2xl font-semibold mb-4 text-gray-700">Let's start with the basics</h2><div><label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label><input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg material-input" placeholder="e.g., Priya Sharma"></div></div>
+                <div id="step-2" class="form-step"><h2 class="text-2xl font-semibold mb-4 text-gray-700">Your Academics</h2><div class="grid md:grid-cols-2 gap-4"><div><label for="stream" class="block text-sm font-medium text-gray-700 mb-1">12th Class Stream</label><select id="stream" name="stream" class="w-full px-4 py-2 border border-gray-300 rounded-lg bg-white material-input"><option>Science (PCM)</option><option>Science (PCB)</option><option>Commerce</option><option>Arts/Humanities</option></select></div><div><label for="percentage" class="block text-sm font-medium text-gray-700 mb-1">12th Class Percentage (%)</label><input type="number" id="percentage" name="percentage" class="w-full px-4 py-2 border border-gray-300 rounded-lg material-input" placeholder="e.g., 85"></div></div></div>
+                <div id="step-3" class="form-step"><h2 class="text-2xl font-semibold mb-4 text-gray-700">What are your interests?</h2><label for="interests" class="block text-sm font-medium text-gray-700 mb-1">Describe your hobbies and passions.</label><textarea id="interests" name="interests" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg material-input" placeholder="e.g., coding, debating, graphic design, physics..."></textarea></div>
+                <div id="step-4" class="form-step"><h2 class="text-2xl font-semibold mb-4 text-gray-700">What are your strengths?</h2><label class="block text-sm font-medium text-gray-700 mb-2">Select a few skills you possess.</label><div class="grid grid-cols-2 sm:grid-cols-3 gap-3 skills-container"></div></div>
+                <div id="step-5" class="form-step"><h2 class="text-2xl font-semibold mb-4 text-gray-700">What are your career goals?</h2><label for="goals" class="block text-sm font-medium text-gray-700 mb-1">What does success look like for you?</label><textarea id="goals" name="goals" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg material-input" placeholder="e.g., work in a top tech company, become a doctor, start my own business..."></textarea></div>
+                <div class="mt-8 flex justify-between items-center"><button id="prev-btn" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg" disabled>Previous</button><button id="next-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg material-button">Next</button><button id="submit-btn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg hidden material-button">Get Advice</button></div>
+            </div>`;
+        const advisorResultsHTML = `
+            <div id="loading-spinner" class="hidden text-center py-10"><div class="loader ease-linear rounded-full border-8 border-t-8 border-gray-200 h-24 w-24 mx-auto"></div><p class="mt-4 text-lg text-gray-600">Crafting your personalized roadmap...</p></div>
+            <div id="results-section" class="hidden">
+                 <div class="flex justify-between items-start mb-4"><h2 class="text-3xl font-bold text-gray-800">Your Personalized Roadmap</h2><button id="start-over-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg material-button">Start Over</button></div>
+                <div class="border-b border-gray-200"><nav class="-mb-px flex space-x-8" aria-label="Tabs"><button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-indigo-600 border-indigo-600" data-tab="advice">Career Advice</button><button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="colleges">College Finder</button><button class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 hover:text-gray-700 hover:border-gray-300" data-tab="scholarships">Scholarships</button></nav></div>
+                <div id="advice" class="tab-content active mt-6 prose max-w-none text-gray-700"></div>
+                <div id="colleges" class="tab-content mt-6">
+                    <div class="p-4 bg-gray-100 rounded-lg mb-6 flex flex-wrap gap-4 items-end"><div class="flex-grow"><label for="college-state" class="block text-sm font-medium text-gray-700">State</label><select id="college-state" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"></select></div><div class="flex-grow"><label for="college-stream" class="block text-sm font-medium text-gray-700">Stream</label><select id="college-stream" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md"></select></div><div class="flex-grow"><label for="user-percentage" class="block text-sm font-medium text-gray-700">Your %</label><input type="number" id="user-percentage" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md" placeholder="e.g., 85"></div><button id="filter-colleges-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-md material-button">Search</button></div>
+                    <div id="college-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+                <div id="scholarships" class="tab-content mt-6 prose max-w-none text-gray-700"></div>
+            </div>`;
+
+        // --- Mock Data ---
+        const collegeData = [{
+            name: "IIT Bombay",
+            state: "Maharashtra",
+            stream: "Science (PCM)",
+            cutoff: 90,
+            url: "https://www.iitb.ac.in/"
+        }, {
+            name: "St. Stephen's College, Delhi",
+            state: "Delhi",
+            stream: "Arts/Humanities",
+            cutoff: 95,
+            url: "https://www.ststephens.edu/"
+        }, {
+            name: "Shri Ram College of Commerce (SRCC)",
+            state: "Delhi",
+            stream: "Commerce",
+            cutoff: 96,
+            url: "https://www.srcc.edu/"
+        }, {
+            name: "AIIMS Delhi",
+            state: "Delhi",
+            stream: "Science (PCB)",
+            cutoff: 98,
+            url: "https://www.aiims.edu/"
+        }, {
+            name: "IIT Madras",
+            state: "Tamil Nadu",
+            stream: "Science (PCM)",
+            cutoff: 88,
+            url: "https://www.iitm.ac.in/"
+        }, {
+            name: "Christ University, Bangalore",
+            state: "Karnataka",
+            stream: "Commerce",
+            cutoff: 85,
+            url: "https://christuniversity.in/"
+        }, {
+            name: "Loyola College, Chennai",
+            state: "Tamil Nadu",
+            stream: "Arts/Humanities",
+            cutoff: 92,
+            url: "https://www.loyolacollege.edu/"
+        }, {
+            name: "Christian Medical College (CMC), Vellore",
+            state: "Tamil Nadu",
+            stream: "Science (PCB)",
+            cutoff: 95,
+            url: "https://www.cmch-vellore.edu/"
+        }, {
+            name: "IIT Delhi",
+            state: "Delhi",
+            stream: "Science (PCM)",
+            cutoff: 92,
+            url: "https://home.iitd.ac.in/"
+        }, {
+            name: "Lady Shri Ram College for Women (LSR)",
+            state: "Delhi",
+            stream: "Arts/Humanities",
+            cutoff: 97,
+            url: "https://lsr.edu.in/"
+        }, {
+            name: "Jadavpur University, Kolkata",
+            state: "West Bengal",
+            stream: "Science (PCM)",
+            cutoff: 85,
+            url: "http://www.jaduniv.edu.in/"
+        }, {
+            name: "Hindu College, Delhi",
+            state: "Delhi",
+            stream: "Commerce",
+            cutoff: 96,
+            url: "https://www.hinducollege.ac.in/"
+        }, ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Page Navigation Logic ---
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            const showPage = (pageId) => {
+                pages.forEach(page => page.classList.remove('active'));
+                document.getElementById(pageId) ? .classList.add('active');
+                window.scrollTo(0, 0);
+                if (pageId === 'advisor' && !document.getElementById('advisor-form')) {
+                    initializeAdvisor();
+                }
+                mobileMenu.classList.add('hidden');
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Form Submission Logic ---
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    console.log('Login submitted');
+                    // In a real app, you would validate credentials here
+                    showPage('advisor');
+                });
+            }
+
+            const registerForm = document.getElementById('register-form');
+            if (registerForm) {
+                registerForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    console.log('Registration submitted');
+                    // In a real app, you would save user data here
+                    showPage('login');
+                });
+            }
+
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    console.log('Contact form submitted');
+                    contactForm.parentElement.innerHTML = `<div class="text-center"><h2 class="text-2xl font-bold text-green-600">Message Sent!</h2><p class="mt-2 text-gray-600">Thank you for your feedback. We'll get back to you shortly.</p></div>`;
+                });
+            }
+
+            // --- Advisor App Logic ---
+            let advisorInitialized = false;
+            const advisorContainer = document.getElementById('advisor-container');
+
+            const initializeAdvisor = () => {
+                if (advisorInitialized) { // To reset the form
+                    advisorContainer.innerHTML = advisorFormHTML + advisorResultsHTML;
+                } else {
+                    advisorContainer.innerHTML = advisorFormHTML + advisorResultsHTML;
+                    advisorInitialized = true;
+                }
+
+                // --- DOM Elements ---
+                const advisorForm = document.getElementById('advisor-form');
+                const loadingSpinner = document.getElementById('loading-spinner');
+                const resultsSection = document.getElementById('results-section');
+                const progressBar = document.getElementById('progress-bar');
+                const prevBtn = document.getElementById('prev-btn');
+                const nextBtn = document.getElementById('next-btn');
+                const submitBtn = document.getElementById('submit-btn');
+                const startOverBtn = document.getElementById('start-over-btn');
+                const skillsContainer = document.querySelector('.skills-container');
+
+                // --- Form State ---
+                let currentStep = 1;
+                const totalSteps = 5;
+                const skills = ['Problem Solving', 'Creativity', 'Communication', 'Teamwork', 'Leadership', 'Technical/Coding', 'Data Analysis', 'Research'];
+
+                const initializeSkills = () => {
+                    skillsContainer.innerHTML = skills.map(skill => `<div class="flex items-center"><input id="${skill.toLowerCase().replace(/ /g, '-')}" name="skills" type="checkbox" value="${skill}" class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"><label for="${skill.toLowerCase().replace(/ /g, '-')}" class="ml-2 block text-sm text-gray-900">${skill}</label></div>`).join('');
+                };
+
+                const updateUI = () => {
+                    progressBar.style.width = `${(currentStep / totalSteps) * 100}%`;
+                    document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
+                    document.getElementById(`step-${currentStep}`).classList.add('active');
+                    prevBtn.disabled = currentStep === 1;
+                    nextBtn.classList.toggle('hidden', currentStep === totalSteps);
+                    submitBtn.classList.toggle('hidden', currentStep !== totalSteps);
+                };
+
+                const resetForm = () => {
+                    initializeAdvisor(); // Re-injects the form, effectively resetting it
+                };
+
+                nextBtn.addEventListener('click', () => {
+                    if (currentStep < totalSteps) {
+                        currentStep++;
+                        updateUI();
+                    }
+                });
+                prevBtn.addEventListener('click', () => {
+                    if (currentStep > 1) {
+                        currentStep--;
+                        updateUI();
+                    }
+                });
+                startOverBtn.addEventListener('click', resetForm);
+                submitBtn.addEventListener('click', async() => {
+                    advisorForm.style.display = 'none';
+                    loadingSpinner.style.display = 'block';
+
+                    const formData = {
+                        name: document.getElementById('name').value,
+                        stream: document.getElementById('stream').value,
+                        percentage: document.getElementById('percentage').value,
+                        interests: document.getElementById('interests').value,
+                        skills: Array.from(document.querySelectorAll('input[name="skills"]:checked')).map(cb => cb.value),
+                        goals: document.getElementById('goals').value
+                    };
+                    document.getElementById('user-percentage').value = formData.percentage;
+                    await getAdvice(formData);
+                });
+
+                const getAdvice = async(formData) => {
+                    const systemPrompt = `You are an expert career counselor for 12th-grade passed students in India. Provide personalized, encouraging, and actionable advice. Structure the response in two sections using these exact Markdown headings: "## Recommended Career Paths & Job Roles" and "## National-Level Scholarships". Under careers, for each path, explain why it fits the user, list potential job roles, and mention a few top colleges in India for that field. Under scholarships, list 3-4 relevant national scholarships with a brief description and a (non-functional) link. Greet the user by name.`;
+                    const userQuery = `My Profile:\n- Name: ${formData.name}\n- 12th Stream: ${formData.stream}\n- 12th Percentage: ${formData.percentage}%\n- Interests: ${formData.interests}\n- Skills: ${formData.skills.join(', ')}\n- Goals: ${formData.goals}\nPlease provide my career roadmap.`;
+
+                    try {
+                        const markdownText = await callGeminiAPI({
+                            contents: [{
+                                parts: [{
+                                    text: userQuery
+                                }]
+                            }],
+                            systemInstruction: {
+                                parts: [{
+                                    text: systemPrompt
+                                }]
+                            }
+                        });
+                        const converter = new showdown.Converter();
+                        const htmlContent = converter.makeHtml(markdownText);
+                        const [adviceHtml, ...scholarshipsHtmlParts] = htmlContent.split(/<h2 id="national-levelscholarships.*">National-Level Scholarships<\/h2>/);
+
+                        document.getElementById('advice').innerHTML = adviceHtml || "<p>Could not generate career advice. Please try again.</p>";
+                        document.getElementById('scholarships').innerHTML = (scholarshipsHtmlParts.join('') || "<p>Could not load scholarship information.</p>");
+
+                    } catch (error) {
+                        console.error("Error fetching advice:", error);
+                        document.getElementById('advice').innerHTML = `<p class='text-red-500'>An error occurred: ${error.message}</p>`;
+                    } finally {
+                        loadingSpinner.style.display = 'none';
+                        resultsSection.style.display = 'block';
+                        setupResultTabs();
+                        populateCollegeFilters();
+                        renderColleges();
+                    }
+                };
+
+                const setupResultTabs = () => {
+                    const tabBtns = document.querySelectorAll('.tab-btn');
+                    const tabContents = document.querySelectorAll('.tab-content');
+                    tabBtns.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            tabBtns.forEach(b => b.classList.remove('text-indigo-600', 'border-indigo-600') || b.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300'));
+                            btn.classList.add('text-indigo-600', 'border-indigo-600');
+                            btn.classList.remove('text-gray-500');
+                            tabContents.forEach(c => c.classList.remove('active'));
+                            document.getElementById(btn.dataset.tab).classList.add('active');
+                        });
+                    });
+                };
+
+                const populateCollegeFilters = () => {
+                    const collegeStateFilter = document.getElementById('college-state');
+                    const collegeStreamFilter = document.getElementById('college-stream');
+                    const states = [...new Set(collegeData.map(c => c.state))].sort();
+                    collegeStateFilter.innerHTML = '<option value="">All States</option>' + states.map(s => `<option value="${s}">${s}</option>`).join('');
+                    const streams = [...new Set(collegeData.map(c => c.stream))].sort();
+                    collegeStreamFilter.innerHTML = '<option value="">All Streams</option>' + streams.map(s => `<option value="${s}">${s}</option>`).join('');
+                    collegeStreamFilter.value = document.getElementById('stream').value;
+                };
+
+                const renderColleges = () => {
+                    const state = document.getElementById('college-state').value;
+                    const stream = document.getElementById('college-stream').value;
+                    const percentage = parseFloat(document.getElementById('user-percentage').value) || 0;
+                    const collegeListContainer = document.getElementById('college-list');
+
+                    const filteredColleges = collegeData.filter(c => (!state || c.state === state) && (!stream || c.stream === stream) && (!percentage || c.cutoff <= percentage));
+
+                    if (filteredColleges.length === 0) {
+                        collegeListContainer.innerHTML = `<p class="text-gray-600 md:col-span-2 text-center">No colleges found matching your criteria.</p>`;
+                        return;
+                    }
+                    collegeListContainer.innerHTML = filteredColleges.map(c => `
+                        <div class="border rounded-lg p-4 bg-white shadow-sm hover:shadow-md transition-shadow"><h4 class="font-bold text-lg text-indigo-700">${c.name}</h4><p class="text-sm text-gray-600">${c.state}</p><p class="text-sm text-gray-800 mt-2">Stream: <span class="font-medium">${c.stream}</span></p><p class="text-sm text-gray-800">Typical Cutoff: <span class="font-medium">${c.cutoff}%+</span></p><a href="${c.url}" target="_blank" class="text-indigo-500 hover:underline text-sm mt-2 inline-block">Visit Website &rarr;</a></div>`).join('');
+                };
+                document.getElementById('filter-colleges-btn').addEventListener('click', renderColleges);
+
+                initializeSkills();
+                updateUI();
+            };
+
+            // --- API Call Logic ---
+            const callGeminiAPI = async(payload) => {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                let response;
+                let retries = 3;
+                let delay = 1000;
+                while (retries > 0) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) break;
+                    if (response.status === 429 || response.status >= 500) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        retries--;
+                    } else {
+                        break;
+                    }
+                }
+                if (!response.ok) throw new Error(`API request failed: ${response.statusText}`);
+                const result = await response.json();
+                return result.candidates ? .[0] ? .content ? .parts ? .[0] ? .text || "";
+            };
+
+            // --- Chatbot Logic ---
+            const chatWidget = document.getElementById('chat-widget');
+            const chatLog = document.getElementById('chat-log');
+            const chatInput = document.getElementById('chat-input');
+            const chatHistory = [];
+
+            const appendMessage = (sender, message) => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `p-3 rounded-lg max-w-xs ${sender === 'user' ? 'bg-indigo-500 text-white self-end ml-auto' : 'bg-gray-200 text-gray-800 self-start mr-auto'}`;
+                messageDiv.innerHTML = message;
+                chatLog.appendChild(messageDiv);
+                chatLog.scrollTop = chatLog.scrollHeight;
+            };
+
+            const getChatbotResponse = async(userInput) => {
+                appendMessage('bot', '<div class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-6 w-6"></div>');
+                const systemPrompt = "You are a helpful AI assistant for a career guidance website for Indian students. Answer their questions about colleges, courses, careers, and admission processes concisely and accurately. Keep answers brief and to the point.";
+                chatHistory.push({
+                    role: "user",
+                    parts: [{
+                        text: userInput
+                    }]
+                });
+                try {
+                    const aiResponseText = await callGeminiAPI({
+                        contents: chatHistory,
+                        systemInstruction: {
+                            parts: [{
+                                text: systemPrompt
+                            }]
+                        }
+                    });
+                    chatHistory.push({
+                        role: "model",
+                        parts: [{
+                            text: aiResponseText
+                        }]
+                    });
+                    chatLog.removeChild(chatLog.lastChild);
+                    const converter = new showdown.Converter();
+                    appendMessage('bot', converter.makeHtml(aiResponseText));
+                } catch (error) {
+                    console.error("Chatbot error:", error);
+                    chatLog.lastChild.innerHTML = "Sorry, I couldn't connect.";
+                }
+            };
+
+            const handleChatSend = () => {
+                const userInput = chatInput.value.trim();
+                if (!userInput) return;
+                appendMessage('user', userInput);
+                getChatbotResponse(userInput);
+                chatInput.value = '';
+            };
+            document.getElementById('chat-opener').addEventListener('click', () => chatWidget.classList.add('open'));
+            document.getElementById('chat-closer').addEventListener('click', () => chatWidget.classList.remove('open'));
+            document.getElementById('chat-sender').addEventListener('click', handleChatSend);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleChatSend();
+            });
+
+        });
+    </script>
+</body>
+
+</html>
